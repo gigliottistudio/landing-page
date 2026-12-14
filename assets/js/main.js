@@ -1,0 +1,124 @@
+// Gigliotti Studio — landing page.
+// O HTML é a versão em inglês (padrão, boa para SEO). O dicionário abaixo traz o português.
+// Toda chave usada em data-i18n / data-i18n-html / data-i18n-alt / data-i18n-aria precisa existir em PT.
+(function () {
+  "use strict";
+
+  const PT = {
+    "skip": "Pular para o conteúdo",
+    "nav.games": "Jogos",
+    "nav.studio": "Estúdio",
+    "nav.contact": "Contato",
+    "hero.eyebrow": "Estúdio independente de jogos · Brasil",
+    "hero.title": "Jogos de fantasia sombria,<br>forjados em pixels.",
+    "hero.lead": "Fazemos jogos de estratégia atmosféricos e rejogáveis, com coração: mundos melancólicos, sistemas afiados e um pouco de humor felino.",
+    "hero.cta": "Conheça o Warcat TD",
+    "hero.cta2": "Jogue a demo grátis",
+    "games.eyebrow": "Nossos jogos",
+    "games.title": "Em desenvolvimento",
+    "wc.tagline": "Cada gato tem nove vidas. O reino só tem uma.",
+    "wc.p1": "A Peste Cinzenta varreu o reino de Avelmar. Os humanos morreram ou fugiram, e um exército de mortos se levantou das covas. Só sobraram os gatos — os mesmos que os humanos queimavam como familiares de bruxas. Eles fizeram um juramento e formaram as Ordens.",
+    "wc.p2": "Warcat TD é um tower defense de fantasia sombria com alma de RTS. Escolha um herói que constrói e luta, jogue com os gatos que o destino der e segure a linha — numa campanha com escolhas que mudam o final, ou em runs sem fim, com mapa e ondas novos a cada partida.",
+    "tag.td": "Tower defense",
+    "tag.rogue": "Roguelite",
+    "tag.pixel": "Pixel art",
+    "tag.dark": "Fantasia sombria",
+    "tag.cats": "Gatos",
+    "wc.play": "Jogue grátis no itch.io",
+    "wc.wiki": "Wiki e história",
+    "wc.fine": "Demo grátis para Windows e navegador. Em português, inglês, espanhol e chinês simplificado.",
+    "f1.t": "Um herói que constrói",
+    "f1.d": "Seu herói anda pelo mapa, levanta as defesas e vira a luta com uma habilidade que você mesmo mira.",
+    "f2.t": "A mão que o destino dá",
+    "f2.d": "Os gatos vêm como uma mão de cartas. Suba de nível, escolha talentos e monte sinergias de Ordem.",
+    "f3.t": "Nenhuma run é igual",
+    "f3.d": "Mapas gerados, ondas sorteadas, Relíquias e Presságios que mudam as regras, e um Desafio diário.",
+    "f4.t": "Uma história com peso",
+    "f4.d": "Uma campanha sobre um reino destruído por uma decisão, não por um monstro. A misericórdia muda o final.",
+    "shot.boss": "O chefe Rei Goblin avançando por uma trilha na floresta em direção aos gatos",
+    "shot.snow": "Um mapa com neve sob um Presságio de inverno, com gatos defendendo uma vila",
+    "shot.campaign": "Um capítulo da campanha com o herói e os gatos no campo de batalha",
+    "shot.omens": "A escolha de um Presságio que muda as regras da run",
+    "studio.eyebrow": "O estúdio",
+    "studio.title": "Estúdio pequeno, tochas teimosas",
+    "studio.p1": "A Gigliotti Studio — GT Studio no nosso selo — é um estúdio independente minúsculo do Brasil. Fazemos nossos jogos na Godot, jogamos com os amigos muito antes de estarem prontos e deixamos a opinião dos jogadores guiar o que vem depois.",
+    "studio.p2": "Gostamos de histórias com uma ferida, de sistemas com escolhas de verdade e de mundos que dá para sentir: luz de tocha, neve se acumulando, corvos no muro.",
+    "studio.ai": "Transparência: nossa pixel art é gerada com ferramentas de IA e editada à mão, e a IA nos ajuda a escrever o código. Músicas e efeitos sonoros são de criadores com licenças livres, creditados em cada jogo.",
+    "contact.title": "Fale com a gente",
+    "contact.p": "Imprensa, parcerias, playtests ou só a história da sua run — a gente lê tudo.",
+    "links.wiki": "Wiki do Warcat TD",
+    "footer.made": "Feito no Brasil",
+    "footer.privacy": "Política de privacidade do Warcat TD",
+    "close": "Fechar",
+    "_title": "Gigliotti Studio — jogos indie de fantasia sombria",
+    "_toggle": "Switch to English"
+  };
+
+  // Guarda o inglês original (o que está no HTML) para poder voltar.
+  const EN = {};
+  const nodes = {
+    text: document.querySelectorAll("[data-i18n]"),
+    html: document.querySelectorAll("[data-i18n-html]"),
+    alt: document.querySelectorAll("[data-i18n-alt]"),
+    aria: document.querySelectorAll("[data-i18n-aria]")
+  };
+  nodes.text.forEach(el => { EN[el.dataset.i18n] = el.textContent; });
+  nodes.html.forEach(el => { EN[el.dataset.i18nHtml] = el.innerHTML; });
+  nodes.alt.forEach(el => { EN[el.dataset.i18nAlt] = el.alt; });
+  nodes.aria.forEach(el => { EN[el.dataset.i18nAria] = el.getAttribute("aria-label"); });
+  EN._title = document.title;
+  EN._toggle = "Mudar para português";
+
+  const toggle = document.getElementById("lang-toggle");
+
+  function apply(lang) {
+    const d = lang === "pt" ? PT : EN;
+    nodes.text.forEach(el => { const v = d[el.dataset.i18n]; if (v != null) el.textContent = v; });
+    nodes.html.forEach(el => { const v = d[el.dataset.i18nHtml]; if (v != null) el.innerHTML = v; });
+    nodes.alt.forEach(el => { const v = d[el.dataset.i18nAlt]; if (v != null) el.alt = v; });
+    nodes.aria.forEach(el => { const v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute("aria-label", v); });
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.title = d._title;
+    toggle.textContent = lang === "pt" ? "EN" : "PT";
+    toggle.setAttribute("aria-label", d._toggle);
+  }
+
+  let lang;
+  try { lang = localStorage.getItem("lang"); } catch (e) { /* modo privado */ }
+  if (!lang) lang = (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en";
+  if (lang === "pt") apply("pt");
+
+  toggle.addEventListener("click", () => {
+    lang = lang === "pt" ? "en" : "pt";
+    try { localStorage.setItem("lang", lang); } catch (e) { /* ignora */ }
+    apply(lang);
+  });
+
+  // Galeria: abre a captura num <dialog>.
+  const box = document.getElementById("lightbox");
+  const boxImg = box.querySelector("img");
+  document.querySelectorAll(".shot").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const img = btn.querySelector("img");
+      boxImg.src = btn.dataset.full;
+      boxImg.alt = img.alt;
+      box.showModal();
+    });
+  });
+  box.addEventListener("click", e => { if (e.target === box) box.close(); });
+
+  // Brasas no hero (decoração; respeita reduced-motion pelo CSS).
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const embers = document.querySelector(".embers");
+    for (let i = 0; i < 22; i++) {
+      const e = document.createElement("i");
+      e.style.left = (8 + Math.random() * 84) + "%";
+      e.style.setProperty("--dx", (Math.random() * 80 - 40).toFixed(0) + "px");
+      e.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + "s";
+      e.style.animationDelay = (-Math.random() * 14).toFixed(1) + "s";
+      embers.appendChild(e);
+    }
+  }
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+})();

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gigliottistudio.com.br/sitemap.xml
