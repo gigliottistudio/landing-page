@@ -65,7 +65,7 @@ Site institucional do estúdio, publicado no **GitHub Pages** a partir da branch
 
 ## Domínio (registro.br)
 
-O domínio está registrado e usa o DNS do registro.br (`a.auto.dns.br`). Para o Pages responder em `gigliottistudio.com.br`, a zona precisa de:
+O domínio usa o DNS do registro.br (`a.auto.dns.br`), em **modo avançado** (ativado em 14/12/2026). Registros configurados em 14/12/2026:
 
 | Tipo | Nome | Valor |
 |---|---|---|
@@ -74,6 +74,8 @@ O domínio está registrado e usa o DNS do registro.br (`a.auto.dns.br`). Para o
 | A | (raiz) | 185.199.110.153 |
 | A | (raiz) | 185.199.111.153 |
 | CNAME | www | gigliottistudio.github.io |
+
+**Não há registro MX:** o e-mail `contato@gigliottistudio.com.br` (citado no site e na política de privacidade do jogo) **não recebe mensagens** até alguém configurar um servidor de e-mail (ex.: Zoho Mail grátis, Google Workspace, ImprovMX para redirecionar). Ao configurar, adicionar os MX/TXT no modo avançado sem apagar os registros acima.
 
 Depois que o DNS propagar: Settings → Pages → marcar **Enforce HTTPS**. Recomendado também verificar o domínio na org (Settings da org → Pages → Add a domain) para ninguém sequestrá-lo.
 Enquanto o DNS não estiver configurado, o endereço `gigliottistudio.github.io/landing-page` redireciona para o domínio e **não abre**.
