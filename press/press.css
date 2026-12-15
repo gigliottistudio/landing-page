@@ -44,8 +44,9 @@
 .dl-grid--art img { object-fit: contain; }
 .logo-bg { display: grid !important; place-items: center; aspect-ratio: 16 / 9; margin: 0 !important; border-radius: 6px; border: 1px solid var(--line);
   background: repeating-conic-gradient(#2a2440 0 25%, #221d33 0 50%) 0 0 / 20px 20px; }
-.logo-bg { overflow: hidden; }
-.logo-bg img { width: 80%; height: 70%; aspect-ratio: auto; object-fit: contain; border: 0 !important; border-radius: 0; background: transparent; }
+/* Absoluta: altura em % dentro do grid não valia e cortava as imagens quadradas. */
+.logo-bg { position: relative; overflow: hidden; }
+.dl-grid .logo-bg img { position: absolute; inset: 12% 10%; width: 80%; height: 76%; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: transparent; }
 .dl-grid a:hover .logo-bg { border-color: var(--gold); }
 
 .credits { margin: 0; display: grid; grid-template-columns: 160px 1fr; gap: 10px 20px; }
