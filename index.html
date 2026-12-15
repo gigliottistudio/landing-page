@@ -62,6 +62,7 @@
       <nav class="nav" aria-label="Main" data-i18n-aria="navlabel">
         <div class="nav__links" id="nav-links">
           <a href="#games" data-i18n="nav.games">Games</a>
+          <a href="#news" data-i18n="nav.news">News</a>
           <a href="#studio" data-i18n="nav.studio">Studio</a>
           <a href="#contact" data-i18n="nav.contact">Contact</a>
         </div>
@@ -160,6 +161,42 @@
       </div>
     </section>
 
+    <!-- NOVIDADES: os devlogs do itch.io (atualizar à mão a cada devlog novo; ver CLAUDE.md) -->
+    <section class="section news" id="news" aria-labelledby="news-title">
+      <div class="wrap">
+        <p class="eyebrow" data-i18n="news.eyebrow">Devlog</p>
+        <h2 id="news-title" class="section__title" data-i18n="news.title">Latest updates</h2>
+        <ul class="posts">
+          <li class="post">
+            <a href="https://gigliottistudio.itch.io/warcat-td/devlog/1837842/demo-0131-the-shadow-guild-the-druid-circle-and-a-new-village" target="_blank" rel="noopener">
+              <time datetime="2026-12-06" data-date="2026-12-06">Dec 6, 2026</time>
+              <span class="post__tag">Demo 0.1.31</span>
+              <h3>The Shadow Guild, the Druid Circle and a new Village</h3>
+            </a>
+          </li>
+          <li class="post">
+            <a href="https://gigliottistudio.itch.io/warcat-td/devlog/1820939/demo-0130-the-daily-challenge-champions-nightmare-and-new-art" target="_blank" rel="noopener">
+              <time datetime="2026-11-30" data-date="2026-11-30">Nov 30, 2026</time>
+              <span class="post__tag">Demo 0.1.30</span>
+              <h3>The Daily Challenge, champions, Nightmare and new art</h3>
+            </a>
+          </li>
+          <li class="post">
+            <a href="https://gigliottistudio.itch.io/warcat-td/devlog/1777919/demo-0122-fixes-and-polish-from-your-feedback" target="_blank" rel="noopener">
+              <time datetime="2026-11-14" data-date="2026-11-14">Nov 14, 2026</time>
+              <span class="post__tag">Demo 0.1.22</span>
+              <h3>Fixes and polish from your feedback</h3>
+            </a>
+          </li>
+        </ul>
+        <div class="news__more">
+          <a class="btn btn--ghost" href="https://gigliottistudio.itch.io/warcat-td/devlog" target="_blank" rel="noopener" data-i18n="news.all">All devlogs</a>
+          <a class="btn btn--ghost" href="https://gigliottistudio.itch.io/" target="_blank" rel="noopener" data-i18n="news.follow">Follow us on itch.io</a>
+        </div>
+        <p class="fine" data-i18n="news.note">Devlogs are posted in English on itch.io. Follow the studio there to get each new version.</p>
+      </div>
+    </section>
+
     <!-- ESTÚDIO -->
     <section class="section studio" id="studio" aria-labelledby="studio-title">
       <div class="wrap studio__grid">
@@ -198,7 +235,7 @@
 
   <footer class="footer">
     <div class="wrap footer__inner">
-      <p>© <span id="year">2026</span> Gigliotti Studio · <span data-i18n="footer.made">Made in Brazil</span></p>
+      <p>© <span id="year">2026</span> Gigliotti Studio. <span data-i18n="footer.rights">All rights reserved.</span> · <span data-i18n="footer.made">Made in Brazil</span></p>
       <p><a href="https://warcat.com.br/privacidade/" data-i18n="footer.privacy">Warcat TD privacy policy</a></p>
     </div>
   </footer>

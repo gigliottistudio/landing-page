@@ -8,6 +8,13 @@
     "skip": "Pular para o conteúdo",
     "nav.games": "Jogos",
     "nav.studio": "Estúdio",
+    "nav.news": "Novidades",
+    "news.eyebrow": "Devlog",
+    "news.title": "Últimas atualizações",
+    "news.all": "Todos os devlogs",
+    "news.follow": "Siga a gente no itch.io",
+    "news.note": "Os devlogs saem em inglês no itch.io. Siga o estúdio por lá para saber de cada versão nova.",
+    "footer.rights": "Todos os direitos reservados.",
     "nav.contact": "Contato",
     "hero.eyebrow": "Estúdio independente de jogos · Brasil",
     "hero.title": "Jogos de fantasia sombria,<br>forjados em pixels.",
@@ -88,6 +95,11 @@
     nodes.aria.forEach(el => { const v = d[el.dataset.i18nAria]; if (v != null) el.setAttribute("aria-label", v); });
     document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
     document.title = d._title;
+    // Datas dos devlogs no formato do idioma.
+    document.querySelectorAll("time[data-date]").forEach(t => {
+      const [y, m, day] = t.dataset.date.split("-").map(Number);
+      t.textContent = new Date(y, m - 1, day).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", { day: "numeric", month: "short", year: "numeric" });
+    });
     toggle.textContent = lang === "pt" ? "EN" : "PT";
     toggle.setAttribute("aria-label", d._toggle);
   }

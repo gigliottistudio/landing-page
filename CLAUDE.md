@@ -59,6 +59,10 @@ Site institucional do estúdio, publicado no **GitHub Pages** a partir da branch
 11. **Intro do estúdio em vídeo** (14/12/2026): a mesma do jogo (`warcat-td/assets/video/gt_studio_intro.ogv`, render em `../blender/render/dark/`), convertida por `tools/encode_intro.py` com o ffmpeg do Blender 5.2 (não há ffmpeg no PATH) para `assets/video/intro.mp4` (~1 MB, 640x360, H.264+AAC; o VP9 saiu maior). Toca **muda, uma vez por sessão** no topo e some na imagem do salão; não toca com reduced-motion ou Save-Data. Com som só pelo botão "Assistir à intro" (abre no mesmo `<dialog>` da galeria). Não usar GIF (pesado e 256 cores).
     Há outra identidade em `../blender/intro/` (GT metálico com raios, 20/11/2026) que **não** é a usada no jogo nem no site.
 
+12. **Padrão de sites de estúdio** (análise de 14/12/2026: Supergiant, Mega Crit, Ironhide, Team Cherry, Motion Twin, Red Hook). Quase todos têm: frase curta de quem é o estúdio, jogos com key art + texto curto + botões de loja, **seção de novidades**, redes sociais/Discord, e rodapé com copyright e privacidade. Metade tem newsletter; alguns têm Imprensa e Vagas. Nenhum tem troca de idioma (o nosso tem, por ser do Brasil).
+    Aplicado: seção "Novidades" com os 3 últimos devlogs do itch (**atualizar à mão a cada devlog novo**: título, data em `data-date`, versão e URL), item no menu, "Siga no itch.io" no lugar de newsletter, copyright completo.
+    Pendente (depende do dono): redes sociais/Discord, newsletter, botão de wishlist da Steam, página de imprensa (presskit).
+
 ## Como trabalhar
 
 - Rodar local: `python -m http.server 8765` na raiz e abrir http://127.0.0.1:8765/
