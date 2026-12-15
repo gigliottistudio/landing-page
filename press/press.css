@@ -19,7 +19,7 @@
 .copy p { margin: 0 0 12px; }
 .copy p:last-child { margin-bottom: 0; }
 
-.factsheet { position: sticky; top: 88px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.factsheet { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
 .factsheet h2 { font-size: 24px; }
 .factsheet dl { margin: 0; display: grid; gap: 4px; }
 .factsheet dt { margin-top: 12px; font: 600 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
@@ -37,7 +37,7 @@
 
 .dl-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
 .dl-grid a { display: block; text-decoration: none; color: var(--muted); font-size: 14px; }
-.dl-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); transition: border-color .15s ease; background: #0f0d17; }
+.dl-grid img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); transition: border-color .15s ease; background: #0f0d17; }
 .dl-grid a:hover img, .dl-grid a:focus-visible img { border-color: var(--gold); }
 .dl-grid a > span { display: block; margin-top: 6px; }
 .dl-grid a:hover > span { color: var(--gold); }
@@ -53,6 +53,10 @@
 .credits dd { margin: 0; color: #d6cde2; }
 .press-contact .mail { margin-top: 4px; }
 
+/* Só fixa a ficha ao rolar quando ela cabe inteira na tela (senão o fim dela fica inalcançável). */
+@media (min-width: 901px) and (min-height: 1080px) {
+  .factsheet { position: sticky; top: 88px; }
+}
 @media (max-width: 900px) {
   .press-grid { grid-template-columns: 1fr; }
   .factsheet { position: static; }
