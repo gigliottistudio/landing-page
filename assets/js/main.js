@@ -54,6 +54,8 @@
     "contact.title": "Fale com a gente",
     "contact.p": "Imprensa, parcerias, playtests ou só a história da sua run — a gente lê tudo.",
     "links.wiki": "Wiki do Warcat TD",
+    "links.press": "Kit de imprensa",
+    "links.press2": "Kit de imprensa",
     "footer.made": "Feito no Brasil",
     "footer.privacy": "Política de privacidade do Warcat TD",
     "close": "Fechar",

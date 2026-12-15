@@ -1,0 +1,61 @@
+/* Press kit: complementa ../assets/css/style.css */
+.press main { padding-top: 64px; }
+.press-hero { padding: clamp(48px, 8vw, 88px) 0 40px; background: radial-gradient(ellipse at 70% 0%, rgba(216,163,98,.10), transparent 60%); border-bottom: 1px solid #221d31; }
+.press-hero__title { margin: 0; }
+.press-hero__title img { width: min(100%, 560px); filter: drop-shadow(0 6px 18px rgba(0,0,0,.6)); }
+.press-hero__lead { max-width: 640px; margin: 20px 0 0; font-size: 19px; color: #d6cde2; }
+.press-hero .fine { margin-top: 18px; font-size: 14px; color: var(--muted); }
+
+.press-grid { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 5vw, 64px); align-items: start; padding: 48px 0 80px; }
+.press-body section { padding-bottom: 44px; margin-bottom: 44px; border-bottom: 1px solid #221d31; }
+.press-body section:last-child { border-bottom: 0; }
+.press-body h2, .factsheet h2 { margin: 0 0 18px; font: 600 clamp(26px, 3vw, 34px)/1.15 var(--serif); }
+.press-body section > h2 + * { margin-top: 0; }
+.press-body h2:not(:first-child) { margin-top: 40px; }
+.press-body p, .press-body li { color: #d6cde2; }
+.press-body .fine { font-size: 14px; color: var(--muted); }
+.label { margin: 22px 0 8px; font: 600 12px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.copy { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px 20px; margin: 0; }
+.copy p { margin: 0 0 12px; }
+.copy p:last-child { margin-bottom: 0; }
+
+.factsheet { position: sticky; top: 88px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 24px; }
+.factsheet h2 { font-size: 24px; }
+.factsheet dl { margin: 0; display: grid; gap: 4px; }
+.factsheet dt { margin-top: 12px; font: 600 12px/1.2 var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+.factsheet dt:first-child { margin-top: 0; }
+.factsheet dd { margin: 0; font-size: 15px; color: var(--text); }
+
+.checklist { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 10px; }
+.checklist li { padding-left: 22px; position: relative; }
+.checklist li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 8px; height: 8px; background: var(--ruby); transform: rotate(45deg); }
+.checklist strong { color: var(--text); }
+
+.video-card { margin: 0 0 12px; }
+.video-card video { width: 100%; max-width: 720px; height: auto; display: block; border-radius: 8px; background: #000; border: 1px solid var(--line); }
+.video-card figcaption { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+.dl-grid { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.dl-grid a { display: block; text-decoration: none; color: var(--muted); font-size: 14px; }
+.dl-grid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); transition: border-color .15s ease; background: #0f0d17; }
+.dl-grid a:hover img, .dl-grid a:focus-visible img { border-color: var(--gold); }
+.dl-grid a > span { display: block; margin-top: 6px; }
+.dl-grid a:hover > span { color: var(--gold); }
+.dl-grid--art img { object-fit: contain; }
+.logo-bg { display: grid !important; place-items: center; aspect-ratio: 16 / 9; margin: 0 !important; border-radius: 6px; border: 1px solid var(--line);
+  background: repeating-conic-gradient(#2a2440 0 25%, #221d33 0 50%) 0 0 / 20px 20px; }
+.logo-bg { overflow: hidden; }
+.logo-bg img { width: 80%; height: 70%; aspect-ratio: auto; object-fit: contain; border: 0 !important; border-radius: 0; background: transparent; }
+.dl-grid a:hover .logo-bg { border-color: var(--gold); }
+
+.credits { margin: 0; display: grid; grid-template-columns: 160px 1fr; gap: 10px 20px; }
+.credits dt { font-weight: 600; color: var(--text); }
+.credits dd { margin: 0; color: #d6cde2; }
+.press-contact .mail { margin-top: 4px; }
+
+@media (max-width: 900px) {
+  .press-grid { grid-template-columns: 1fr; }
+  .factsheet { position: static; }
+  .credits { grid-template-columns: 1fr; gap: 2px; }
+  .credits dd { margin-bottom: 10px; }
+}

@@ -61,7 +61,9 @@ Site institucional do estúdio, publicado no **GitHub Pages** a partir da branch
 
 12. **Padrão de sites de estúdio** (análise de 14/12/2026: Supergiant, Mega Crit, Ironhide, Team Cherry, Motion Twin, Red Hook). Quase todos têm: frase curta de quem é o estúdio, jogos com key art + texto curto + botões de loja, **seção de novidades**, redes sociais/Discord, e rodapé com copyright e privacidade. Metade tem newsletter; alguns têm Imprensa e Vagas. Nenhum tem troca de idioma (o nosso tem, por ser do Brasil).
     Aplicado: seção "Novidades" com os 3 últimos devlogs do itch (**atualizar à mão a cada devlog novo**: título, data em `data-date`, versão e URL), item no menu, "Siga no itch.io" no lugar de newsletter, copyright completo.
-    Pendente (depende do dono): redes sociais/Discord, newsletter, botão de wishlist da Steam, página de imprensa (presskit).
+    Pendente (depende do dono): redes sociais/Discord, newsletter, botão de wishlist da Steam.
+
+13. **Press kit** em `/press/` (14/12/2026), só em inglês (padrão da imprensa). Arquivos em `press/files/` e miniaturas em `press/thumbs/`, gerados por `python tools/build_press.py` (copia das pastas `warcat-td/steam/imagens` e `itch/imagens`, mais a intro, e monta o `.zip`). **Números do jogo** (heróis, classes, Relíquias...) e a versão na ficha valem para a demo 0.1.31: conferir na página do itch e atualizar a cada versão. Não pôr trailer até haver vídeo público; não revelar o nome do Rei Lich.
 
 ## Como trabalhar
 
