@@ -82,6 +82,7 @@ O domínio usa o DNS do registro.br (`a.auto.dns.br`), em **modo avançado** (at
 | MX | (raiz) | 10 mx1.improvmx.com |
 | MX | (raiz) | 20 mx2.improvmx.com |
 | TXT | (raiz) | v=spf1 include:spf.improvmx.com ~all |
+| TXT | _dmarc | v=DMARC1; p=none (só monitora; endurecer para `quarantine` quando o DKIM estiver ativo) |
 
 Ao mexer na zona, não apagar esses registros nem os do site. Se um dia o e-mail precisar *enviar* como contato@ (não só receber), configurar o SMTP do ImprovMX no Gmail e adicionar o DKIM que o painel do ImprovMX indicar.
 
