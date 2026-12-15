@@ -102,5 +102,4 @@ Enquanto o DNS não estiver configurado, o endereço `gigliottistudio.github.io/
 
 - Trailer: embutir do YouTube quando houver canal (o mp4 de 47 MB não deve entrar no repo).
 - Botão da Steam quando a página "Coming soon" existir.
-- Página de imprensa (presskit) com logos e capturas para download.
 - Links de redes sociais quando existirem.
