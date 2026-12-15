@@ -77,6 +77,8 @@
     <!-- HERO: o salão do selo GT (render do Blender) -->
     <section class="hero" id="top">
       <div class="hero__bg" aria-hidden="true"></div>
+      <!-- Intro do estúdio (a mesma do jogo): toca uma vez, muda, e some na imagem do salão. Fonte: tools/encode_intro.py -->
+      <video class="hero__video" muted playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="assets/video/intro.mp4"></video>
       <div class="embers" aria-hidden="true"></div>
       <div class="wrap hero__content">
         <p class="eyebrow" data-i18n="hero.eyebrow">Independent game studio · Brazil</p>
@@ -162,7 +164,12 @@
     <section class="section studio" id="studio" aria-labelledby="studio-title">
       <div class="wrap studio__grid">
         <figure class="seal">
-          <img class="pixel" src="assets/img/emblem-256.png" width="256" height="256" alt="The GT Studio seal: a GT monogram carved in stone with a red ruby, between two torches">
+          <img class="pixel" src="assets/img/emblem-256.png" width="256" height="256" alt="The GT Studio seal: a GT monogram carved in stone with a red ruby, between two torches" data-i18n-alt="seal">
+          <button class="intro-btn" type="button" id="intro-play" data-video="assets/video/intro.mp4" data-poster="assets/img/intro-poster.webp">
+            <span class="intro-btn__icon" aria-hidden="true">▶</span>
+            <span data-i18n="intro.watch">Watch our intro</span>
+            <small data-i18n="intro.sound">6 s, with sound</small>
+          </button>
         </figure>
         <div>
           <p class="eyebrow" data-i18n="studio.eyebrow">The studio</p>
@@ -199,6 +206,7 @@
   <dialog class="lightbox" id="lightbox" aria-label="Screenshot" data-i18n-aria="shot">
     <form method="dialog"><button class="lightbox__close" aria-label="Close" data-i18n-aria="close">×</button></form>
     <img alt="">
+    <video controls playsinline preload="none" hidden></video>
   </dialog>
 
   <script src="assets/js/main.js" defer></script>

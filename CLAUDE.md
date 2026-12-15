@@ -56,6 +56,9 @@ Site institucional do estúdio, publicado no **GitHub Pages** a partir da branch
 9. **Paleta** herdada do Warcat TD: fundo `#15131f`, painel `#241f33`, texto `#e8e0f0`, dourado `#d8a362`/`#b5762c`, rubi do selo `#d3394a`.
 10. **Hero:** render do salão GT (capa do YouTube). Em telas largas a imagem fica à direita (`left: 30%`) para o texto não cobrir o selo; no celular ela ocupa a metade de cima. Se trocar a imagem, conferir os dois.
 
+11. **Intro do estúdio em vídeo** (14/12/2026): a mesma do jogo (`warcat-td/assets/video/gt_studio_intro.ogv`, render em `../blender/render/dark/`), convertida por `tools/encode_intro.py` com o ffmpeg do Blender 5.2 (não há ffmpeg no PATH) para `assets/video/intro.mp4` (~1 MB, 640x360, H.264+AAC; o VP9 saiu maior). Toca **muda, uma vez por sessão** no topo e some na imagem do salão; não toca com reduced-motion ou Save-Data. Com som só pelo botão "Assistir à intro" (abre no mesmo `<dialog>` da galeria). Não usar GIF (pesado e 256 cores).
+    Há outra identidade em `../blender/intro/` (GT metálico com raios, 20/11/2026) que **não** é a usada no jogo nem no site.
+
 ## Como trabalhar
 
 - Rodar local: `python -m http.server 8765` na raiz e abrir http://127.0.0.1:8765/
@@ -92,7 +95,6 @@ Enquanto o DNS não estiver configurado, o endereço `gigliottistudio.github.io/
 ## Ideias para depois (não feitas)
 
 - Trailer: embutir do YouTube quando houver canal (o mp4 de 47 MB não deve entrar no repo).
-- Selo animado (`../blender/selo-gt-studio/*.mp4`, ~4–6 MB) como vídeo de fundo do hero, convertido para WebM curto.
 - Botão da Steam quando a página "Coming soon" existir.
 - Página de imprensa (presskit) com logos e capturas para download.
 - Links de redes sociais quando existirem.

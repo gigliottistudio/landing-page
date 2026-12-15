@@ -50,6 +50,9 @@
     "footer.made": "Feito no Brasil",
     "footer.privacy": "Política de privacidade do Warcat TD",
     "close": "Fechar",
+    "seal": "O selo da GT Studio: um monograma GT talhado em pedra com um rubi vermelho, entre duas tochas",
+    "intro.watch": "Assista à nossa intro",
+    "intro.sound": "6 s, com som",
     "menu": "Menu",
     "brand": "Gigliotti Studio — início",
     "navlabel": "Principal",
@@ -118,18 +121,54 @@
   });
   matchMedia("(min-width: 601px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
-    // Galeria: abre a captura num <dialog>.
+    // Galeria e intro: abrem num <dialog> (imagem ou vídeo).
   const box = document.getElementById("lightbox");
   const boxImg = box.querySelector("img");
+  const boxVid = box.querySelector("video");
   document.querySelectorAll(".shot").forEach(btn => {
     btn.addEventListener("click", () => {
       const img = btn.querySelector("img");
+      boxVid.hidden = true; boxImg.hidden = false;
       boxImg.src = btn.dataset.full;
       boxImg.alt = img.alt;
       box.showModal();
     });
   });
+  const introBtn = document.getElementById("intro-play");
+  introBtn.addEventListener("click", () => {
+    boxImg.hidden = true; boxVid.hidden = false;
+    boxVid.poster = introBtn.dataset.poster;
+    boxVid.src = introBtn.dataset.video;
+    box.showModal();
+    boxVid.play().catch(() => { /* o usuário aperta play nos controles */ });
+  });
   box.addEventListener("click", e => { if (e.target === box) box.close(); });
+  box.addEventListener("close", () => { boxVid.pause(); boxVid.removeAttribute("src"); boxVid.load(); });
+
+  // Intro no topo: uma vez por visita, muda; some na imagem do salão antes do fade para preto.
+  const heroVid = document.querySelector(".hero__video");
+  const saveData = navigator.connection && navigator.connection.saveData;
+  let seen = false;
+  try { seen = sessionStorage.getItem("introSeen") === "1"; } catch (e) { /* ignora */ }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || saveData || seen) {
+    heroVid.remove();
+  } else {
+    const finish = () => {
+      if (heroVid.classList.contains("is-done")) return;
+      heroVid.classList.add("is-done");
+      setTimeout(() => heroVid.remove(), 1400);
+    };
+    heroVid.addEventListener("timeupdate", () => {
+      if (heroVid.duration && heroVid.currentTime >= heroVid.duration - 1.1) finish();
+    });
+    heroVid.addEventListener("ended", finish);
+    heroVid.addEventListener("error", () => heroVid.remove());
+    heroVid.src = heroVid.dataset.src;
+    heroVid.play().then(() => {
+      try { sessionStorage.setItem("introSeen", "1"); } catch (e) { /* ignora */ }
+    }).catch(() => heroVid.remove());
+    setTimeout(() => { if (heroVid.isConnected && heroVid.currentTime === 0) heroVid.remove(); }, 4000);
+  }
 
   // Brasas no hero (decoração; respeita reduced-motion pelo CSS).
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {

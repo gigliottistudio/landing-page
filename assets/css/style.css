@@ -113,6 +113,11 @@ a:hover { color: #f0c58a; }
   background: #ffb35c; box-shadow: 0 0 6px 1px rgba(255,140,40,.8); opacity: 0;
   animation: rise linear infinite;
 }
+.hero__video {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%;
+  object-fit: cover; background: #0a0810; transition: opacity 1.2s ease;
+}
+.hero__video.is-done { opacity: 0; }
 @keyframes rise {
   0% { transform: translate(0, 0); opacity: 0; }
   10% { opacity: .9; }
@@ -173,6 +178,20 @@ a:hover { color: #f0c58a; }
 .studio p { color: #d6cde2; margin: 0 0 16px; max-width: 640px; }
 .seal { margin: 0; }
 .seal img { width: 100%; border-radius: 8px; box-shadow: 0 0 0 1px var(--line), 0 20px 60px rgba(0,0,0,.5), 0 0 80px rgba(216,163,98,.12); }
+.seal { display: grid; gap: 14px; }
+.intro-btn {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; text-align: left;
+  padding: 12px 16px; cursor: pointer; color: var(--text); font: 600 15px/1.3 var(--sans);
+  background: rgba(216,163,98,.08); border: 1px solid rgba(216,163,98,.35); border-radius: var(--radius);
+  transition: background .15s ease, border-color .15s ease;
+}
+.intro-btn:hover { background: rgba(216,163,98,.16); border-color: var(--gold); }
+.intro-btn__icon {
+  grid-row: span 2; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%;
+  background: linear-gradient(180deg, var(--gold), var(--gold-2)); color: #1a1220; font-size: 14px; padding-left: 3px;
+}
+.intro-btn small { font-weight: 400; font-size: 13px; color: var(--muted); }
+.lightbox video { width: min(960px, 92vw); aspect-ratio: 16 / 9; display: block; border-radius: 6px; background: #000; box-shadow: 0 20px 80px rgba(0,0,0,.6); }
 .note { font-size: 14.5px; color: var(--muted) !important; border-left: 2px solid var(--ruby); padding-left: 14px; }
 
 .contact__inner { text-align: center; max-width: 640px; }
@@ -190,7 +209,7 @@ a:hover { color: #f0c58a; }
 
 /* ---------- responsivo ---------- */
 @media (min-width: 901px) {
-  .hero__bg { left: 30%; background-position: center; }
+  .hero__bg, .hero__video { left: 30%; width: 70%; background-position: center; }
   .hero::after {
     background:
       linear-gradient(90deg, var(--bg) 28%, rgba(21,19,31,.85) 36%, rgba(21,19,31,0) 55%),
@@ -228,6 +247,7 @@ a:hover { color: #f0c58a; }
   .brand { font-size: 18px; }
   .hero { padding-bottom: 7vh; }
   .hero__bg { bottom: 50%; top: 56px; background-position: center 45%; }
+  .hero__video { top: 56px; height: calc(50% - 56px); object-position: center 45%; }
   .hero::after { background: linear-gradient(180deg, rgba(21,19,31,.3) 0%, rgba(21,19,31,0) 20%, rgba(21,19,31,0) 38%, var(--bg) 52%); }
   .btn { width: 100%; justify-content: center; }
 }
