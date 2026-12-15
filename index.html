@@ -60,10 +60,15 @@
         <span>Gigliotti <em>Studio</em></span>
       </a>
       <nav class="nav" aria-label="Main" data-i18n-aria="navlabel">
-        <a href="#games" data-i18n="nav.games">Games</a>
-        <a href="#studio" data-i18n="nav.studio">Studio</a>
-        <a href="#contact" data-i18n="nav.contact">Contact</a>
+        <div class="nav__links" id="nav-links">
+          <a href="#games" data-i18n="nav.games">Games</a>
+          <a href="#studio" data-i18n="nav.studio">Studio</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
         <button class="lang" type="button" id="lang-toggle" aria-label="Mudar para português">PT</button>
+        <button class="menu" type="button" id="menu-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Menu" data-i18n-aria="menu">
+          <span></span><span></span><span></span>
+        </button>
       </nav>
     </div>
   </header>

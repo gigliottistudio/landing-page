@@ -50,6 +50,7 @@
     "footer.made": "Feito no Brasil",
     "footer.privacy": "Política de privacidade do Warcat TD",
     "close": "Fechar",
+    "menu": "Menu",
     "brand": "Gigliotti Studio — início",
     "navlabel": "Principal",
     "tags": "Etiquetas",
@@ -100,7 +101,24 @@
     apply(lang);
   });
 
-  // Galeria: abre a captura num <dialog>.
+  // Menu compacto (só aparece abaixo de 600 px, pelo CSS).
+  const menuBtn = document.getElementById("menu-toggle");
+  const menu = document.getElementById("nav-links");
+  function setMenu(open) {
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("is-open", open);
+  }
+  menuBtn.addEventListener("click", () => setMenu(menuBtn.getAttribute("aria-expanded") !== "true"));
+  menu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); menuBtn.focus(); }
+  });
+  document.addEventListener("click", e => {
+    if (menu.classList.contains("is-open") && !e.target.closest(".nav")) setMenu(false);
+  });
+  matchMedia("(min-width: 601px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
+
+    // Galeria: abre a captura num <dialog>.
   const box = document.getElementById("lightbox");
   const boxImg = box.querySelector("img");
   document.querySelectorAll(".shot").forEach(btn => {

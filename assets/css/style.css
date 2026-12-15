@@ -54,6 +54,8 @@ a:hover { color: #f0c58a; }
 .nav { display: flex; align-items: center; gap: 26px; }
 .nav a { color: var(--muted); text-decoration: none; font-size: 15px; letter-spacing: .04em; }
 .nav a:hover { color: var(--text); }
+.nav__links { display: flex; gap: 26px; }
+.menu { display: none; }
 .lang {
   font: 600 13px/1 var(--sans); letter-spacing: .08em;
   color: var(--gold); background: transparent; cursor: pointer;
@@ -203,7 +205,26 @@ a:hover { color: #f0c58a; }
   .seal { max-width: 220px; }
 }
 @media (max-width: 600px) {
-  .nav a { display: none; }
+  .nav { gap: 12px; }
+  .menu {
+    display: grid; place-content: center; gap: 5px; width: 40px; height: 36px; padding: 0; cursor: pointer;
+    background: transparent; border: 1px solid rgba(232,224,240,.25); border-radius: 4px;
+  }
+  .menu span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 1px; transition: transform .2s ease, opacity .2s ease; }
+  .menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .menu[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav__links {
+    position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 8px 20px 16px;
+    background: rgba(21, 19, 31, .97); border-bottom: 1px solid rgba(216, 163, 98, .2);
+    box-shadow: 0 16px 30px rgba(0,0,0,.45);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .nav__links.is-open { visibility: visible; opacity: 1; transform: none; transition: opacity .2s ease, transform .2s ease; }
+  .nav__links a { padding: 14px 4px; font-size: 17px; color: var(--text); border-bottom: 1px solid rgba(255,255,255,.06); }
+  .nav__links a:last-child { border-bottom: 0; }
   .brand { font-size: 18px; }
   .hero { padding-bottom: 7vh; }
   .hero__bg { bottom: 50%; top: 56px; background-position: center 45%; }
