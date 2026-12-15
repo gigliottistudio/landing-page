@@ -75,7 +75,15 @@ O domínio usa o DNS do registro.br (`a.auto.dns.br`), em **modo avançado** (at
 | A | (raiz) | 185.199.111.153 |
 | CNAME | www | gigliottistudio.github.io |
 
-**Não há registro MX:** o e-mail `contato@gigliottistudio.com.br` (citado no site e na política de privacidade do jogo) **não recebe mensagens** até alguém configurar um servidor de e-mail (ex.: Zoho Mail grátis, Google Workspace, ImprovMX para redirecionar). Ao configurar, adicionar os MX/TXT no modo avançado sem apagar os registros acima.
+**E-mail:** `contato@gigliottistudio.com.br` é redirecionado pelo **ImprovMX** para o Gmail do dono (configurado em 14/12/2026). Registros na mesma zona:
+
+| Tipo | Nome | Valor |
+|---|---|---|
+| MX | (raiz) | 10 mx1.improvmx.com |
+| MX | (raiz) | 20 mx2.improvmx.com |
+| TXT | (raiz) | v=spf1 include:spf.improvmx.com ~all |
+
+Ao mexer na zona, não apagar esses registros nem os do site. Se um dia o e-mail precisar *enviar* como contato@ (não só receber), configurar o SMTP do ImprovMX no Gmail e adicionar o DKIM que o painel do ImprovMX indicar.
 
 Depois que o DNS propagar: Settings → Pages → marcar **Enforce HTTPS**. Recomendado também verificar o domínio na org (Settings da org → Pages → Add a domain) para ninguém sequestrá-lo.
 Enquanto o DNS não estiver configurado, o endereço `gigliottistudio.github.io/landing-page` redireciona para o domínio e **não abre**.
