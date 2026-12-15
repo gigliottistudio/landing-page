@@ -50,6 +50,11 @@
     "footer.made": "Feito no Brasil",
     "footer.privacy": "Política de privacidade do Warcat TD",
     "close": "Fechar",
+    "brand": "Gigliotti Studio — início",
+    "navlabel": "Principal",
+    "tags": "Etiquetas",
+    "gallery": "Capturas de tela",
+    "shot": "Captura de tela",
     "_title": "Gigliotti Studio — jogos indie de fantasia sombria",
     "_toggle": "Switch to English"
   };
@@ -87,6 +92,7 @@
   try { lang = localStorage.getItem("lang"); } catch (e) { /* modo privado */ }
   if (!lang) lang = (navigator.language || "").toLowerCase().startsWith("pt") ? "pt" : "en";
   if (lang === "pt") apply("pt");
+  document.documentElement.classList.remove("pt-pending");
 
   toggle.addEventListener("click", () => {
     lang = lang === "pt" ? "en" : "pt";

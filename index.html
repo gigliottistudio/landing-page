@@ -23,6 +23,16 @@
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <link rel="preload" as="image" href="assets/img/studio-hall.webp">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    /* Esconde a página até o main.js trocar os textos para PT (evita piscar em inglês). Some sozinho em 1,5 s se o JS falhar. */
+    (function () {
+      var l; try { l = localStorage.getItem("lang"); } catch (e) {}
+      if (l === "pt" || (!l && (navigator.language || "").toLowerCase().indexOf("pt") === 0)) {
+        var r = document.documentElement; r.classList.add("pt-pending");
+        setTimeout(function () { r.classList.remove("pt-pending"); }, 1500);
+      }
+    })();
+  </script>
 
   <script type="application/ld+json">
   {
@@ -45,11 +55,11 @@
 
   <header class="topbar">
     <div class="wrap topbar__inner">
-      <a class="brand" href="#top" aria-label="Gigliotti Studio — home">
+      <a class="brand" href="#top" aria-label="Gigliotti Studio — home" data-i18n-aria="brand">
         <img class="pixel" src="assets/icon-192.png" width="40" height="40" alt="">
         <span>Gigliotti <em>Studio</em></span>
       </a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" aria-label="Main" data-i18n-aria="navlabel">
         <a href="#games" data-i18n="nav.games">Games</a>
         <a href="#studio" data-i18n="nav.studio">Studio</a>
         <a href="#contact" data-i18n="nav.contact">Contact</a>
@@ -91,7 +101,7 @@
               <p class="tagline" data-i18n="wc.tagline">Every cat has nine lives. The kingdom has only one.</p>
               <p data-i18n="wc.p1">The Grey Plague swept through the kingdom of Avelmar. Humans died or fled, and an army of the dead rose from the graves. Only the cats were left — the same cats humans once burned as witches' familiars. They swore an oath and formed the Orders.</p>
               <p data-i18n="wc.p2">Warcat TD is a dark fantasy tower defense with an RTS soul. Pick a hero who builds and fights, play the cats fate deals you and hold the line — in a story campaign with choices that change the ending, or in endless runs with a new map and new waves every game.</p>
-              <ul class="tags" aria-label="Tags">
+              <ul class="tags" aria-label="Tags" data-i18n-aria="tags">
                 <li data-i18n="tag.td">Tower defense</li>
                 <li data-i18n="tag.rogue">Roguelite</li>
                 <li data-i18n="tag.pixel">Pixel art</li>
@@ -125,20 +135,20 @@
             </ul>
           </div>
 
-          <div class="gallery" role="list" aria-label="Screenshots">
-            <button class="shot" role="listitem" type="button" data-full="assets/img/shot-boss.webp">
+          <ul class="gallery" aria-label="Screenshots" data-i18n-aria="gallery">
+            <li><button class="shot" type="button" data-full="assets/img/shot-boss.webp">
               <img src="assets/img/shot-boss.webp" width="1280" height="720" loading="lazy" alt="The Goblin King boss charging down a forest trail toward the cats" data-i18n-alt="shot.boss">
-            </button>
-            <button class="shot" role="listitem" type="button" data-full="assets/img/shot-snow.webp">
+            </button></li>
+            <li><button class="shot" type="button" data-full="assets/img/shot-snow.webp">
               <img src="assets/img/shot-snow.webp" width="1280" height="720" loading="lazy" alt="A snowy map under a winter Omen, cats defending a village" data-i18n-alt="shot.snow">
-            </button>
-            <button class="shot" role="listitem" type="button" data-full="assets/img/shot-campaign.webp">
+            </button></li>
+            <li><button class="shot" type="button" data-full="assets/img/shot-campaign.webp">
               <img src="assets/img/shot-campaign.webp" width="1280" height="720" loading="lazy" alt="A story campaign chapter with the hero and cats on the battlefield" data-i18n-alt="shot.campaign">
-            </button>
-            <button class="shot" role="listitem" type="button" data-full="assets/img/shot-omens.webp">
+            </button></li>
+            <li><button class="shot" type="button" data-full="assets/img/shot-omens.webp">
               <img src="assets/img/shot-omens.webp" width="1280" height="720" loading="lazy" alt="Choosing an Omen that changes the rules of the run" data-i18n-alt="shot.omens">
-            </button>
-          </div>
+            </button></li>
+          </ul>
         </article>
       </div>
     </section>
@@ -181,7 +191,7 @@
     </div>
   </footer>
 
-  <dialog class="lightbox" id="lightbox" aria-label="Screenshot">
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot" data-i18n-aria="shot">
     <form method="dialog"><button class="lightbox__close" aria-label="Close" data-i18n-aria="close">×</button></form>
     <img alt="">
   </dialog>
