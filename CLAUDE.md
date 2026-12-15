@@ -10,7 +10,7 @@ Site institucional do estúdio, publicado no **GitHub Pages** a partir da branch
 | | |
 |---|---|
 | Repo | https://github.com/gigliottistudio/landing-page (org `gigliottistudio`, plano free → repo precisa ser **público** para o Pages) |
-| Domínio | `gigliottistudio.com.br`. DNS no registro.br, ver "Domínio" abaixo. **Pendente (14/12/2026):** o `CNAME` foi tirado de propósito enquanto o registro.br não troca a delegação para `a/b.sec.dns.br`; o site está em https://gigliottistudio.github.io/landing-page/. Quando `nslookup gigliottistudio.com.br 8.8.8.8` mostrar 185.199.x.x: recriar o arquivo `CNAME` (`gigliottistudio.com.br`), `gh api -X PUT repos/gigliottistudio/landing-page/pages -f cname=gigliottistudio.com.br` e ligar Enforce HTTPS |
+| Domínio | `gigliottistudio.com.br`. DNS no registro.br, ver "Domínio" abaixo. (arquivo `CNAME`). Nameservers do modo avançado: `a.sec.dns.br`/`b.sec.dns.br` (publicado em 14/12/2026 22h59) |
 | Stack | HTML + CSS + JS puros, sem build, sem framework, sem dependências externas |
 | Pasta-mãe | `E:\Projects\gigliotti-studio\` (o repo é a subpasta `landing-page`) |
 
